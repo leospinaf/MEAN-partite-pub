@@ -238,13 +238,15 @@ class HierarchicalConfig():
     '''
     def __init__(
         self, L=[40,60,40,60], U=[40,60,40,60], NumEdges=400, ProbArray = np.array([[0.7,0.2,0.05,0.05],[0.2,0.7,0.05,0.05],[0.05,0.05,0.7,0.2],[0.05,0.05,0.2,0.7]]),
-        HighGT = [1,1,2,2,1,1,2,2], NumGraphs=30, shuffle=True, seed=None, filename=''):
+        GT = [1,2,3,4,1,2,3,4], HighGT = [1,1,2,2,1,1,2,2], NumGraphs=30, shuffle=True, seed=None, filename=''):
         
+        assert len(GT) == len(L)+len(U), 'The ground truth does not match the base community number'
         assert len(HighGT) == len(L)+len(U), 'The hierarchical ground truth does not match the base community number'
         
         self.L = L # L vertices (lower graph part)
         self.U = U # U vertices (upper graph part)
         self.NumEdges=NumEdges
+        self.GT = [GT[:len(L)],GT[len(L):]]
         self.HighGT = [HighGT[:len(L)],HighGT[len(L):]]
 
         # Reshape ProbArray to the expected array format. This does nothing if already in the right format.
@@ -264,7 +266,7 @@ class HierarchicalConfig():
         self.filename=filename
         
     def __str__(self) -> str:
-        return f'<HierConfig: filename={self.filename}, L={self.L}, U={self.U}, NumNodes={self.NumNodes}, NumEdges={self.NumEdges}, ProbArray={self.probs}, NumGraphs={self.NumGraphs}, shuffle={self.shuffle}, seed={self.seed}>'
+        return f'<HierConfig: filename={self.filename}, L={self.L}, U={self.U}, NumNodes={self.NumNodes}, NumEdges={self.NumEdges}, ProbArray={self.probs}, GT={self.GT}, HGT={self.HighGT}, NumGraphs={self.NumGraphs}, shuffle={self.shuffle}, seed={self.seed}>'
 
 
 class HierarchicalGenerator():
@@ -280,6 +282,7 @@ class HierarchicalGenerator():
         
         L = self.expconfig.L
         U = self.expconfig.U
+        GT = self.expconfig.GT
         HighGT = self.expconfig.HighGT
         self.probs = self.expconfig.probs
         filename = self.expconfig.filename
@@ -303,10 +306,10 @@ class HierarchicalGenerator():
         i = 0
         comm_labels = {}  ## This dict will give node id: community label with numbering sequentially across both modes, starting from 0.
         ## That is, the first node in the bottom set has id n_top and the first bottom community has id len(community_prefs[0]).
-        for m in (L,U):
+        for m,g in zip((L,U),GT):
             for j,c in enumerate(m):
                 for n in range(c):
-                    comm_labels[i] = j
+                    comm_labels[i] = g[j]
                     i += 1
         
         # Do the same for the higher-order ground truth labels.

@@ -86,7 +86,7 @@ def load_gml(path):
  
 if __name__ == "__main__":
     # --- settings ---------------------------------------------------------------
-    GML_PATH = "moo/dummy_0.gml"
+    GML_PATH = "Hier_Experiment_450_9_3.024_0.8_1_1_0.gml" #"moo/dummy_0.gml"
     COLOUR_ATTRS = ("GT", "HGT")  # one per panel
     TYPE_ATTR = "type"
     LAYOUT = "spring"                 # "bipartite" or "spring"
@@ -108,3 +108,6 @@ if __name__ == "__main__":
         draw_panel(ax, G, pos, attr, TYPE_ATTR, shape_map)
     fig.tight_layout()
     plt.show()
+
+    import code 
+    code.interact(local=locals())

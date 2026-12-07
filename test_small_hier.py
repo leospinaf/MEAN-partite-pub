@@ -27,7 +27,7 @@ print('Generating new graphs')
 #)
 expconfig = HierarchicalConfig(
 	L=[5,5,5,5,5], U=[5,5,5,5], NumEdges=120, ProbArray=[0.9,0.2,0.01,0.01,0.2,0.9,0.01,0.01,0.3,0.3,0.3,0.3,0.01,0.01,0.9,0.2,0.01,0.01,0.2,0.9],
-	HighGT=[1,1,2,2,2,1,1,2,2],filename='hier_test_',seed=42,NumGraphs=1
+	GT=[1,2,3,4,5,1,2,4,5],HighGT=[1,1,2,2,2,1,1,2,2],filename='hier_test_',seed=42,NumGraphs=1
 )
 
 print(expconfig) # Print parameters, or access individually, e.g., expconfig.NumEdges
